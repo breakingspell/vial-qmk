@@ -171,3 +171,14 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][2] = {
     [5] = { ENCODER_CCW_CW(KC_TRNS, KC_TRNS) },
     [6] = { ENCODER_CCW_CW(KC_TRNS, KC_TRNS) },
 };
+
+bool led_update_kb(led_t led_state) {
+    bool res = led_update_user(led_state);
+    if(res) {
+        /* Invert Numlock LED (i.e. Numlock On, LED Off) */
+        gpio_write_pin(A0, !led_state.num_lock);
+        gpio_write_pin(A1, led_state.caps_lock);
+        gpio_write_pin(A2, led_state.scroll_lock);
+    }
+    return res;
+}
