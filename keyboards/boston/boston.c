@@ -19,6 +19,8 @@
 void keyboard_post_init_kb(void) {
     /* this is to set an LED color at startup so it's not some random color*/
     rgblight_enable_noeeprom(); 
-    rgblight_sethsv_noeeprom(0, 0, 128); 
+#ifndef RGBLIGHT_CUSTOM
+    rgblight_sethsv_noeeprom(0, 0, 128);
+#endif
     keyboard_post_init_user();
 }

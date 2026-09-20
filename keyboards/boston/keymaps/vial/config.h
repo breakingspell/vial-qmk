@@ -6,3 +6,5 @@
 
 #define VIAL_UNLOCK_COMBO_ROWS {1, 4}
 #define VIAL_UNLOCK_COMBO_COLS {0, 13}
+
+#define RGBLIGHT_CUSTOM
